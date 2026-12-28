@@ -69,6 +69,7 @@ LFLAGS=-g @LDFLAGS@@X_LIBS@ -L${XO_PATH} @LIBS@ -lxo -lX11 -lXext@X_EXTRA_LIBS@ 
 #LFLAGS=-pg ${LFLAGS}
 DEPEND=depend.m
 ECHO=@/bin/echo
+MKDIR_P=mkdir -p
 INSTALL=@INSTALL@
 INSTALL_PROGRAM=@INSTALL_PROGRAM@
 INSTALL_DATA=@INSTALL_DATA@
@@ -299,8 +300,8 @@ install: installdirs $(TARGET)
 #	$(INSTALL_DATA) curves.5 $(mandir)/man5
 	$(INSTALL_DATA) ${PACKAGE}-`cat .version`.README $(DESTDIR)$(docdir)/README
 installdirs:
-	$(srcdir)/mkinstalldirs $(DESTDIR)$(bindir) $(DESTDIR)$(mandir)/man1
-	$(srcdir)/mkinstalldirs $(DESTDIR)$(bindir) $(DESTDIR)$(docdir)
+	$(MKDIR_P) $(DESTDIR)$(bindir) $(DESTDIR)$(mandir)/man1
+	$(MKDIR_P) $(DESTDIR)$(bindir) $(DESTDIR)$(docdir)
 #$(docdir)
 #$(mandir)/man5
 #$(infodir)
